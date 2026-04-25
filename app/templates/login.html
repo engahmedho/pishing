@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 88vh;">
+  <div class="card shadow-lg p-5" style="width: 100%; max-width: 460px; border-radius: 24px;">
+
+    <div class="text-center mb-4">
+      <div class="mb-3" style="font-size: 3rem;">🛡️</div>
+      <h2 class="text-white fw-bold mb-2">Welcome </h2>
+      <p class="text-white-50 mb-0">
+        Sign in to access the phishing detection system.
+      </p>
+    </div>
+
+    <form method="POST">
+
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input type="text"
+               name="username"
+               class="form-control"
+               placeholder="Enter username"
+               required>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">Password</label>
+        <input type="password"
+               name="password"
+               class="form-control"
+               placeholder="Enter password"
+               required>
+      </div>
+
+      <button class="btn btn-primary w-100 py-2 fw-semibold" type="submit">
+        Login
+      </button>
+
+    </form>
+
+    <div class="text-center mt-4">
+      <span class="text-white-50">Don’t have an account?</span>
+      <a href="{{ url_for('register') }}" class="text-info fw-semibold ms-1 text-decoration-none">
+        Create Account
+      </a>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

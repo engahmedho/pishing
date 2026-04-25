@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Analyze • Phishing Detection{% endblock %}
+
+{% block content %}
+<main class="container py-5">
+
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+
+      <div class="card p-4 p-md-5 rounded-4 mb-4">
+        <div class="mb-4">
+          <h1 class="fw-bold text-white mb-2">Email Analysis</h1>
+          <p class="text-white-50 mb-0">
+            Paste the email content below to detect phishing attempts and calculate risk level.
+          </p>
+        </div>
+
+        <form method="POST">
+          <div class="mb-4">
+            <label class="form-label">Email Content</label>
+            <textarea
+              name="email"
+              class="form-control"
+              rows="8"
+              placeholder="Paste the email text here..."
+              required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary px-4 py-2">
+            Analyze Email
+          </button>
+        </form>
+      </div>
+
+      {% if result %}
+      {% set risk_value = score|int %}
+
+      {% if result == "Phishing" %}
+        {% set result_class = "danger" %}
+        {% set result_icon = "🚨" %}
+        {% set badge_text = "High Risk" %}
+      {% elif result == "Suspicious" %}
+        {% set result_class = "warning" %}
+        {% set result_icon = "⚠️" %}
+        {% set badge_text = "Medium Risk" %}
+      {% else %}
+        {% set result_class = "success" %}
+        {% set result_icon = "✅" %}
+        {% set badge_text = "Low Risk" %}
+      {% endif %}
+
+      <div class="card p-4 rounded-4 analysis-result-card border-0">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+          <div>
+            <h3 class="fw-bold mb-2 text-white">Analysis Result</h3>
+            <span class="badge bg-{{ result_class }} fs-6 px-3 py-2 rounded-pill">
+              {{ result_icon }} {{ result }}
+            </span>
+          </div>
+
+          <div class="text-md-end">
+            <div class="text-white-50 small">Risk Level</div>
+            <div class="fw-bold fs-4 text-white">{{ risk_value }}%</div>
+            <div class="small text-{{ result_class }}">{{ badge_text }}</div>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-white-50">Risk Score</span>
+            <span class="fw-semibold text-white">{{ risk_value }}%</span>
+          </div>
+
+          <div class="progress risk-progress" role="progressbar" aria-valuenow="{{ risk_value }}" aria-valuemin="0" aria-valuemax="100">
+            <div
+              class="progress-bar bg-{{ result_class }}"
+              style="width: {{ risk_value }}%;">
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="metric-box p-3 rounded-4 h-100">
+              <div class="text-white-50 small mb-1">ML Probability</div>
+              <div class="fw-bold fs-5">{{ (details.ml_prob * 100)|round(1) }}%</div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="metric-box p-3 rounded-4 h-100">
+              <div class="text-white-50 small mb-1">DL Probability</div>
+              <div class="fw-bold fs-5">{{ (details.dl_prob * 100)|round(1) }}%</div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="metric-box p-3 rounded-4 h-100">
+              <div class="text-white-50 small mb-1">Hybrid Probability</div>
+              <div class="fw-bold fs-5">{{ (details.hybrid_prob * 100)|round(1) }}%</div>
+            </div>
+          </div>
+        </div>
+
+        {% if details.urls_found is defined and details.urls_found %}
+        <div class="mt-4">
+          <h5 class="fw-semibold text-white mb-3">Detected URLs</h5>
+          <div class="metric-box p-3 rounded-4">
+            {% for url in details.urls_found %}
+              <div class="small text-info mb-2">{{ url }}</div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+
+</main>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account{% endblock %}
+
+{% block content %}
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 88vh;">
+  <div class="card shadow-lg p-5" style="width: 100%; max-width: 460px; border-radius: 24px;">
+
+    <div class="text-center mb-4">
+      <div class="mb-3" style="font-size: 3rem;">✨</div>
+      <h2 class="text-white fw-bold mb-2">Create Account</h2>
+      <p class="text-white-50 mb-0">
+        Create a new account to use the system.
+      </p>
+    </div>
+
+    <form method="POST">
+
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input type="text"
+               name="username"
+               class="form-control"
+               placeholder="Choose username"
+               required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email"
+               name="email"
+               class="form-control"
+               placeholder="Enter email"
+               required>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">Password</label>
+        <input type="password"
+               name="password"
+               class="form-control"
+               placeholder="Create password"
+               required>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+        Create Account
+      </button>
+
+    </form>
+
+    <div class="text-center mt-4">
+      <span class="text-white-50">Already have an account?</span>
+      <a href="{{ url_for('login') }}" class="text-info fw-semibold ms-1 text-decoration-none">
+        Login
+      </a>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

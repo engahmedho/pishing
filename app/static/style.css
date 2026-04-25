@@ -1,0 +1,58 @@
+/* Full Dark Background */
+body.dark-body {
+    background: #0f172a !important; /* dark navy */
+    color: #e5e7eb !important;
+    min-height: 100vh;
+}
+
+/* Remove Bootstrap white */
+.container, .card {
+    background: transparent !important;
+}
+
+/* Dark Cards */
+.dark-card {
+    background: #1e293b !important;
+    border: 1px solid rgba(255,255,255,0.08);
+    color: #e5e7eb;
+}
+
+/* Navbar */
+.nav-glass{
+  background: rgba(0,0,0,0.85) !important;
+  backdrop-filter: blur(10px);
+}
+
+.nav-pill{
+  text-decoration: none;
+  padding: 8px 14px;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 999px;
+  color: rgba(229,231,235,0.9);
+  font-size: 14px;
+  transition: 0.2s;
+}
+.nav-pill:hover{
+  border-color: rgba(255,255,255,0.35);
+  color: #fff;
+}
+.nav-pill.active{
+  background: rgba(255,255,255,0.10);
+  border-color: rgba(255,255,255,0.35);
+  color: #fff;
+}
+
+/* Tables */
+.table-dark {
+    --bs-table-bg: #1e293b;
+    --bs-table-striped-bg: #243042;
+}
+
+/* Buttons */
+.btn-primary {
+    background: #2563eb;
+    border: none;
+}
+.btn-primary:hover {
+    background: #1d4ed8;
+}

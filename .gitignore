@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+bin/
+lib/
+include/
+*.db
+*.sqlite3
+.env
+.vscode/
+.idea/

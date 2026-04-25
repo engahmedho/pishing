@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% block title %}Dashboard • Phishing Detection{% endblock %}
+
+{% block content %}
+<main class="container py-5">
+
+  <div class="mb-4">
+    <h1 class="fw-bold text-white mb-2">Dashboard</h1>
+    <p class="text-white-50 mb-0">
+      Overview of your phishing detection activity and recent analysis history.
+    </p>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-md-6 col-xl-3">
+      <div class="card p-4 rounded-4 stat-card h-100">
+        <div class="text-white-50 mb-2">Total Scans</div>
+        <div class="display-6 fw-bold text-white">{{ stats.total }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+      <div class="card p-4 rounded-4 stat-card h-100 border-danger-subtle">
+        <div class="text-white-50 mb-2">Phishing</div>
+        <div class="display-6 fw-bold text-danger">{{ stats.phishing }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+      <div class="card p-4 rounded-4 stat-card h-100 border-warning-subtle">
+        <div class="text-white-50 mb-2">Suspicious</div>
+        <div class="display-6 fw-bold text-warning">{{ stats.suspicious }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+      <div class="card p-4 rounded-4 stat-card h-100 border-success-subtle">
+        <div class="text-white-50 mb-2">Legitimate</div>
+        <div class="display-6 fw-bold text-success">{{ stats.legitimate }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-lg-5">
+      <div class="card p-4 rounded-4 h-100">
+        <h4 class="fw-bold text-white mb-3">Average Risk Score</h4>
+
+        <div class="d-flex align-items-center justify-content-between mb-2">
+          <span class="text-white-50">Average</span>
+          <span class="fw-bold text-white">{{ stats.avg_score }}%</span>
+        </div>
+
+        <div class="progress risk-progress mb-4">
+          {% if stats.avg_score >= 80 %}
+            {% set avg_class = "danger" %}
+          {% elif stats.avg_score >= 46 %}
+            {% set avg_class = "warning" %}
+          {% else %}
+            {% set avg_class = "success" %}
+          {% endif %}
+          <div class="progress-bar bg-{{ avg_class }}" style="width: {{ stats.avg_score }}%;"></div>
+        </div>
+
+        <div class="metric-box p-3 rounded-4">
+          <div class="text-white-50 small mb-1">System Status</div>
+          <div class="fw-semibold text-white">Detection engine active and ready</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="card p-4 rounded-4 h-100">
+        <h4 class="fw-bold text-white mb-3">Detection Distribution</h4>
+        <div style="height: 340px;">
+          <canvas id="resultChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card p-4 rounded-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4 class="fw-bold text-white mb-0">Recent Activity</h4>
+      <span class="text-white-50 small">Latest 10 scans</span>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-dark table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Result</th>
+            <th>Risk Score</th>
+            <th>Email Preview</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in latest %}
+          <tr>
+            <td>{{ row[0] }}</td>
+            <td>
+              {% if row[3] == "Phishing" %}
+                <span class="badge bg-danger rounded-pill px-3 py-2">🚨 Phishing</span>
+              {% elif row[3] == "Suspicious" %}
+                <span class="badge bg-warning text-dark rounded-pill px-3 py-2">⚠️ Suspicious</span>
+              {% else %}
+                <span class="badge bg-success rounded-pill px-3 py-2">✅ Legitimate</span>
+              {% endif %}
+            </td>
+            <td>{{ row[4] }}%</td>
+            <td class="text-white-50">
+              {{ row[2][:80] }}{% if row[2]|length > 80 %}...{% endif %}
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="4" class="text-center text-white-50 py-4">No activity yet.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const chartCanvas = document.getElementById("resultChart");
+  if (!chartCanvas || typeof Chart === "undefined") return;
+
+  const labels = {{ labels|tojson }};
+  const values = {{ values|tojson }};
+
+  new Chart(chartCanvas, {
+    type: "pie",
+    data: {
+      labels: labels,
+      datasets: [{
+        data: values,
+        backgroundColor: [
+          "#ef4444",
+          "#22c55e",
+          "#facc15"
+        ],
+        borderColor: "#0f172a",
+        borderWidth: 3
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: "bottom",
+          labels: {
+            color: "#e6edf3",
+            padding: 18,
+            font: {
+              size: 13
+            }
+          }
+        }
+      }
+    }
+  });
+});
+</script>
+
+{% endblock %}
